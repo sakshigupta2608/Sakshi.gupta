@@ -7,12 +7,214 @@
   <meta name="description" content="Dr. Sakshi Gupta, DST-WISE Postdoctoral Fellow in Mathematics at IIT Gandhinagar. Research in commutative algebra, derivations and affine algebraic geometry.">
   <meta name="author" content="Sakshi Gupta">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f8f6f1">
+  <meta name="theme-color" content="#101d35">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dr. Sakshi Gupta | Mathematics">
   <meta property="og:description" content="Research, publications and teaching in mathematics.">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script>try { if (localStorage.getItem("sakshi-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}</script>
+  <style>
+/* ==================== Theme ==================== */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #f4f6fa;
+  --ink: #28323d;
+  --muted: #5c6874;
+  --heading: #223451;
+  --border: #dce3eb;
+  --accent: #365f91;
+  --accent-light: #eaf0f8;
+  --sidebar: #101d35;
+  --sidebar-alt: #1b2c47;
+  --sidebar-text: #c6d1e1;
+  --sidebar-width: 284px;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #17202c;
+  --surface: #1e2938;
+  --ink: #e1e8f0;
+  --muted: #b1bdcc;
+  --heading: #f0f5fc;
+  --border: #344457;
+  --accent: #a9c9ee;
+  --accent-light: #253b55;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--page); font: 15.5px/1.75 var(--sans); }
+[hidden] { display: none !important; }
+a { color: var(--accent); text-underline-offset: 3px; }
+button { font: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 3px solid #dfae68; outline-offset: 4px; }
+h1, h2, h3, h4, p { margin-top: 0; }
+h1, h2 { font: 400 2.45rem/1.18 var(--serif); letter-spacing: -.025em; }
+h2 { color: var(--heading); margin: 0 0 34px; }
+h2::after { content: ""; display: block; width: 62px; height: 3px; background: var(--accent); margin-top: 17px; }
+h3 { color: var(--heading); font: 600 1.07rem/1.45 var(--sans); margin-bottom: 7px; }
+h4 { color: var(--heading); margin-bottom: 5px; font-size: .98rem; line-height: 1.45; }
+p { margin-bottom: 16px; }
+img { display: block; max-width: 100%; }
+.skip { position: fixed; inset: 10px auto auto 10px; background: var(--page); color: var(--ink); padding: 12px; transform: translateY(-160%); z-index: 100; }
+.skip:focus { transform: none; }
+/* ==================== Left navigation ==================== */
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; width: var(--sidebar-width);
+  height: 100dvh; padding: 36px 23px 24px; z-index: 20;
+  display: flex; flex-direction: column; overflow: auto;
+  background: linear-gradient(160deg, #172842 0%, var(--sidebar) 70%); color: white;
+}
+.identity { text-align: center; padding: 6px 4px 25px; border-bottom: 1px solid #ffffff1f; }
+.identity-name { color: #fff; text-decoration: none; font: 400 1.55rem/1.3 var(--serif); }
+.identity p { font-size: .82rem; color: var(--sidebar-text); margin: 10px 0 0; line-height: 1.6; }
+.profile-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.profile-action, .theme-toggle {
+  border: 1px solid #53647e; background: #ffffff0b; border-radius: 5px;
+  color: #f0f5ff; padding: 6px 12px; text-decoration: none; font-size: .78rem;
+}
+.profile-action:hover, .theme-toggle:hover { background: #ffffff20; }
+.sidebar nav { display: grid; gap: 3px; margin-top: 26px; }
+.nav-link {
+  color: var(--sidebar-text); text-decoration: none; display: flex; align-items: center;
+  min-height: 41px; padding: 9px 13px; border-left: 3px solid transparent;
+  border-radius: 0 5px 5px 0; font-size: .87rem;
+}
+.nav-link:hover, .nav-link.active { color: #fff; background: var(--sidebar-alt); }
+.nav-link.active { border-left-color: #9ac2ee; font-weight: 600; }
+.sidebar-bottom { margin-top: auto; padding: 28px 12px 0; color: #a7b5ca; font-size: .73rem; line-height: 1.6; }
+.mobile-bar, .backdrop { display: none; }
+/* ==================== Home and mathematical backdrop ==================== */
+main { margin-left: var(--sidebar-width); }
+.wrap { width: min(1060px, calc(100% - 104px)); margin-inline: auto; }
+section { padding: 70px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 0; }
+.tint { background: var(--surface); }
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: 454px;
+  display: flex; align-items: center; padding: 70px 0 68px;
+  background: radial-gradient(ellipse at 83% 30%, #294a73, #14253e 63%, #101c32);
+  color: #fff; border: 0;
+}
+.math-pattern { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: .85; }
+.math-pattern::before {
+  content: ""; position: absolute; inset: 0; background-image:
+  linear-gradient(#aecaf51b 1px, transparent 1px),
+  linear-gradient(90deg, #aecaf51b 1px, transparent 1px);
+  background-size: 62px 62px; mask-image: linear-gradient(90deg, transparent 2%, #000 80%);
+}
+.math-pattern .shape { position: absolute; border: 1px solid #a3c7f445; transform: rotate(35deg); }
+.math-pattern .one { width: 165px; height: 165px; right: 8%; top: 13%; }
+.math-pattern .two { width: 100px; height: 100px; right: 21%; top: 43%; }
+.math-pattern .three { width: 220px; height: 220px; right: -13%; bottom: -17%; border-radius: 50%; border: 1px solid #b3d2f355; }
+.math-pattern .four { width: 66px; height: 66px; right: 36%; bottom: 12%; }
+.math-pattern .five { width: 190px; height: 190px; right: 6%; top: -26%; border-radius: 50%; }
+.math-pattern .formula { position: absolute; color: #adc9ec20; font: italic clamp(1.4rem, 3vw, 2.6rem) var(--serif); white-space: nowrap; }
+.math-pattern .f1 { right: 5%; bottom: 25%; }
+.math-pattern .f2 { right: 18%; top: 13%; }
+.math-pattern .f3 { right: 39%; bottom: 5%; font-size: 1.3rem; }
+.hero-grid { position: relative; }
+.greeting { font-size: 1.05rem; color: #bbd7f5; font-weight: 500; min-height: 30px; margin: 0 0 12px; }
+.greeting-cursor { display: inline-block; width: 2px; height: 1em; background: #bbd7f5; margin-left: 3px; vertical-align: -.1em; animation: blink .8s step-end infinite; }
+@keyframes blink { 50% {opacity: 0;} }
+.hero h1 { font-size: clamp(2.9rem, 5.2vw, 4.8rem); letter-spacing: -.025em; line-height: 1.13; margin-bottom: 15px; color: white; }
+.position { font: 400 clamp(1.16rem, 2vw, 1.55rem)/1.5 var(--serif); color: #dce9fa; margin-bottom: 8px; }
+.hero .eyebrow { color: #c0cde1; margin: 0 0 15px; font-size: .91rem; }
+.hero-intro { max-width: 620px; color: #d1deef; font-size: 1rem; margin-bottom: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+.button { display: inline-flex; align-items: center; justify-content: center; padding: 10px 19px; text-decoration: none; border: 1px solid var(--accent); border-radius: 5px; color: var(--accent); font-weight: 600; font-size: .86rem; min-height: 43px; }
+.hero .primary { color: #14253e; background: #b8d4f3; border-color: #b8d4f3; }
+.hero .secondary { color: #e5edfa; border-color: #9bb3d3; background: transparent; }
+.button:hover { filter: brightness(.93); }
+/* ==================== About ==================== */
+.about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items: start; }
+.about-grid.has-portrait { grid-template-columns: minmax(160px, 250px) minmax(0, 1fr); }
+.about-grid.has-portrait .portrait { grid-row: span 2; }
+.about-grid.has-portrait .facts { grid-column: 2; }
+.portrait { border-radius: 8px; overflow: hidden; }
+.portrait img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border: 1px solid var(--border); border-radius: 8px; }
+.facts { margin: 0; display: grid; gap: 12px; }
+.facts div { border: 1px solid var(--border); border-radius: 6px; padding: 13px 17px; background: var(--surface); }
+.facts dt { font-size: .75rem; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-size: .92rem; font-weight: 600; color: var(--heading); }
+/* ==================== Research ==================== */
+.research-grid { display: grid; gap: 12px; }
+.research-grid article { display: grid; grid-template-columns: 72px 1fr; gap: 20px; align-items: center; background: var(--page); padding: 22px 24px; border: 1px solid var(--border); border-radius: 7px; }
+.research-symbol {
+  display: grid; place-items: center; align-self: stretch; min-height: 64px;
+  border-radius: 6px; background: var(--accent-light); color: var(--accent); font: italic 1.65rem var(--serif);
+}
+.research-grid p { color: var(--muted); margin-bottom: 0; font-size: .94rem; }
+.lead { margin-top: -12px; color: var(--muted); }
+/* ==================== Publications and CV ==================== */
+.list-heading { color: var(--accent); font-size: 1rem; margin: 28px 0 13px; }
+.publications { padding-left: 1.65rem; margin: 0 0 26px; }
+.publications li { padding: 16px 0 16px 6px; border-bottom: 1px solid var(--border); }
+.publications li::marker { color: var(--muted); font-weight: 600; }
+.publications cite { font-family: var(--serif); font-style: normal; font-size: 1.16rem; line-height: 1.4; display: block; margin-bottom: 5px; color: var(--heading); }
+.publications p { margin: 0 0 5px; color: var(--muted); font-size: .92rem; }
+.publications a { font-size: .87rem; font-weight: 600; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+.two-col .list-heading { margin-top: 0; }
+.timeline { border-left: 2px solid var(--border); padding-left: 20px; }
+.timeline article { position: relative; margin-bottom: 24px; }
+.timeline article::before { content: ""; position: absolute; left: -26px; top: 9px; width: 10px; height: 10px; background: var(--accent); border: 2px solid var(--page); box-sizing: content-box; border-radius: 50%; }
+.timeline time, .entry-meta { color: var(--muted); font-size: .8rem; }
+.timeline time { display: block; margin-bottom: 5px; }
+.timeline p { margin: 0; color: var(--muted); font-size: .9rem; }
+.entry { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 23px 0; border-bottom: 1px solid var(--border); }
+.entry:first-of-type { border-top: 1px solid var(--border); }
+.entry p { color: var(--muted); margin: 0; font-size: .92rem; }
+.awards { padding-left: 1.35rem; margin: 0; }
+.awards li { padding: 7px 0; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.contact-grid > div { border: 1px solid var(--border); border-radius: 6px; background: var(--page); padding: 23px; }
+.contact-grid p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+/* ==================== Footer and micro-interactions ==================== */
+footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: .82rem; }
+#top-button { position: fixed; bottom: 25px; right: 24px; z-index: 15; width: 46px; height: 46px; border: 1px solid var(--border); border-radius: 50%; background: var(--page); color: var(--accent); box-shadow: 0 4px 18px #0002; font-size: 1.3rem; }
+.reveal-ready { opacity: 0; transform: translateY(12px); transition: opacity .48s ease, transform .48s ease; }
+.reveal-ready.visible { opacity: 1; transform: none; }
+/* ==================== Responsive ==================== */
+@media (max-width: 1100px) {
+  :root { --sidebar-width: 246px; }
+  .sidebar { padding-inline: 17px; }
+  .wrap { width: calc(100% - 66px); }
+  .about-grid { gap: 24px; }
+  .entry { grid-template-columns: 125px 1fr; }
+}
+@media (max-width: 850px) {
+  .mobile-bar { position: sticky; top: 0; z-index: 22; display: flex; justify-content: space-between; align-items: center; height: 58px; padding: 0 20px; color: white; background: var(--sidebar); border-bottom: 1px solid #ffffff26; }
+  .mobile-bar a { font: 1.22rem var(--serif); text-decoration: none; color: white; }
+  .mobile-bar button { border: 1px solid #53647e; border-radius: 5px; background: transparent; color: white; padding: 5px 12px; font-size: .85rem; }
+  .sidebar { top: 58px; height: calc(100dvh - 58px); width: min(290px, 84vw); transform: translateX(-102%); visibility: hidden; transition: transform .22s, visibility .22s; }
+  .sidebar.open { transform: none; visibility: visible; }
+  .backdrop:not([hidden]) { display: block; position: fixed; inset: 58px 0 0; background: #0006; border: 0; z-index: 19; }
+  main { margin: 0; }
+  .wrap { width: calc(100% - 44px); }
+  section { scroll-margin-top: 58px; padding: 54px 0; }
+  .hero { min-height: 400px; padding: 62px 0; }
+  .hero h1 { font-size: clamp(2.7rem, 8.3vw, 4rem); }
+}
+@media (max-width: 540px) {
+  .wrap { width: calc(100% - 36px); }
+  h2 { font-size: 2rem; margin-bottom: 26px; }
+  .about-grid, .about-grid.has-portrait, .two-col, .contact-grid { grid-template-columns: 1fr; gap: 22px; }
+  .about-grid.has-portrait .portrait { grid-row: auto; }
+  .about-grid.has-portrait .facts { grid-column: auto; }
+  .portrait { max-width: 235px; }
+  .research-grid article { padding: 16px 14px; gap: 12px; grid-template-columns: 54px 1fr; }
+  .research-symbol { font-size: 1.25rem; min-height: 52px; }
+  .entry { grid-template-columns: 1fr; gap: 5px; }
+  .math-pattern { opacity: .45; }
+  .hero-intro { font-size: .94rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .greeting-cursor { animation: none; }
+  .reveal-ready { opacity: 1; transform: none; transition: none; }
+  .sidebar { transition: none; }
+}
+  </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sakshi Gupta","jobTitle":"DST-WISE Postdoctoral Fellow","affiliation":{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Gandhinagar"},"knowsAbout":["Commutative algebra","Derivations","Mathieu-Zhao subspaces","Affine algebraic geometry","Finite fields"]}</script>
 </head>
 <body>
@@ -24,7 +226,11 @@
 <aside id="sidebar" class="sidebar" aria-label="Site sidebar">
   <div class="identity">
     <a class="identity-name" href="#home">Dr. Sakshi Gupta</a>
-    <p>Mathematics<br>IIT Gandhinagar</p>
+    <p>Mathematics · IIT Gandhinagar</p>
+    <div class="profile-actions">
+      <a class="profile-action" href="https://github.com/sakshigupta2608" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
   </div>
   <nav aria-label="Main navigation">
     <a class="nav-link active" href="#home" aria-current="location">Home</a>
@@ -38,31 +244,41 @@
     <a class="nav-link" href="#contact">Contact</a>
   </nav>
   <div class="sidebar-bottom">
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
-    <small>Last updated December 2026</small>
+    <span>Academic website<br>Last updated December 2026</span>
   </div>
 </aside>
 <button id="backdrop" class="backdrop" type="button" aria-label="Close navigation" hidden></button>
 
 <main id="main">
+  <!-- HOME -->
   <section id="home" class="hero">
+    <div class="math-pattern" aria-hidden="true">
+      <span class="shape one"></span><span class="shape two"></span><span class="shape three"></span>
+      <span class="shape four"></span><span class="shape five"></span>
+      <span class="formula f1">D(fg) = fD(g) + gD(f)</span>
+      <span class="formula f2">𝔽<sub>q</sub>[x, y]</span>
+      <span class="formula f3">ker D</span>
+    </div>
     <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Department of Mathematics · IIT Gandhinagar</p>
-        <h1>Dr. Sakshi<br>Gupta</h1>
-        <p class="position">DST-WISE Postdoctoral Fellow</p>
-        <p class="hero-intro">I work in commutative algebra, with particular interests in derivations of polynomial algebras, Mathieu–Zhao subspaces and affine algebraic geometry.</p>
-        <div class="actions"><a class="button primary" href="#research">Explore research</a><a class="button secondary" href="#publications">Publications</a></div>
-      </div>
-      <div class="portrait" id="portrait" hidden>
-        <img id="profile-photo" alt="Dr. Sakshi Gupta" width="400" height="500">
+      <p class="greeting" aria-label="Welcome"><span id="greeting-text" aria-hidden="true">Welcome</span><span class="greeting-cursor" aria-hidden="true"></span></p>
+      <h1>Dr. Sakshi Gupta</h1>
+      <p class="position">DST-WISE Postdoctoral Fellow</p>
+      <p class="eyebrow">Department of Mathematics · IIT Gandhinagar</p>
+      <p class="hero-intro">Commutative algebra, derivations of polynomial algebras, and affine algebraic geometry.</p>
+      <div class="actions">
+        <a class="button primary" href="#research">Research</a>
+        <a class="button secondary" href="#publications">Publications</a>
       </div>
     </div>
   </section>
   <section id="about">
     <div class="wrap">
-      <h2>About</h2>
-      <div class="about-grid">
+      <h2>About me</h2>
+      <div class="about-grid" id="about-grid">
+        <!-- Upload your own portrait as profile.jpg to show it here. -->
+        <div class="portrait" id="portrait" hidden>
+          <img id="profile-photo" alt="Dr. Sakshi Gupta" width="400" height="500">
+        </div>
         <div>
           <p>I am a DST-WISE Postdoctoral Fellow in the Department of Mathematics at the Indian Institute of Technology Gandhinagar. I received my PhD in Mathematics from IIT Delhi in December 2023 under the supervision of Dr. Surjeet Kour.</p>
           <p>My research broadly lies in commutative algebra. I am interested in the kernel and image of derivations, algebraic structures arising from derivations, and questions concerning affine varieties over finite fields.</p>
@@ -77,19 +293,19 @@
   </section>
   <section id="research" class="tint">
     <div class="wrap">
-      <h2>Research</h2>
-      <p class="lead">My primary research interests include:</p>
+      <h2>Research interests</h2>
+      
       <div class="research-grid">
-        <article><h3>Derivations of polynomial algebras</h3><p>K-derivations, KE-derivations and the structure of their kernels and images.</p></article>
-        <article><h3>Mathieu–Zhao subspaces</h3><p>Images of derivations and the LNED conjecture.</p></article>
-        <article><h3>Commutative algebra</h3><p>SAGBI bases and algebraic structures associated with polynomial rings.</p></article>
-        <article><h3>Affine algebraic geometry</h3><p>Danielewski-type surfaces, rational points over finite fields, polygonal numbers and locally nilpotent derivations.</p></article>
+        <article><span class="research-symbol" aria-hidden="true">D</span><div><h3>Derivations of polynomial algebras</h3><p>K-derivations, KE-derivations and the structure of their kernels and images.</p></div></article>
+        <article><span class="research-symbol" aria-hidden="true">M</span><div><h3>Mathieu–Zhao subspaces</h3><p>Images of derivations and the LNED conjecture.</p></div></article>
+        <article><span class="research-symbol" aria-hidden="true">R</span><div><h3>Commutative algebra</h3><p>SAGBI bases and algebraic structures associated with polynomial rings.</p></div></article>
+        <article><span class="research-symbol" aria-hidden="true">𝔽<sub>q</sub></span><div><h3>Affine algebraic geometry</h3><p>Danielewski-type surfaces, rational points over finite fields, polygonal numbers and locally nilpotent derivations.</p></div></article>
       </div>
     </div>
   </section>
   <section id="publications">
     <div class="wrap">
-      <h2>Publications</h2>
+      <h2>Publications and preprints</h2>
       <h3 class="list-heading">Journal articles</h3>
       <ol class="publications">
         <li><cite>Image of ideals under derivations and the LNED conjecture</cite><p><strong>S. Gupta</strong>. <em>Journal of Pure and Applied Algebra</em>, 108041 (2025).</p></li>
@@ -116,7 +332,7 @@
           <h3 class="list-heading">Academic positions</h3>
           <div class="timeline">
             <article><time>May 2026 – Present</time><h4>DST-WISE Postdoctoral Fellow</h4><p>IIT Gandhinagar</p></article>
-            <article><time>October – 30 November 2026</time><h4>Visiting Faculty</h4><p>Ahmedabad University</p></article>
+            <article><time>October 2026 – 30 November 2026</time><h4>Visiting Faculty</h4><p>Ahmedabad University</p></article>
             <article><time>June 2025 – May 2026</time><h4>Research Associate-I</h4><p>IIT Gandhinagar</p></article>
             <article><time>April – November 2024</time><h4>Research Associate-I</h4><p>IIT Gandhinagar</p></article>
           </div>
@@ -138,12 +354,12 @@
   <section id="teaching">
     <div class="wrap">
       <h2>Teaching</h2>
-      <div class="entry"><div class="entry-meta">October – November 2026</div><div><h3>ENR 110 — Differential Equations in Engineering</h3><p>Visiting Faculty, Ahmedabad University</p></div></div>
+      <div class="entry"><div class="entry-meta">October – 30 November 2026</div><div><h3>ENR 110 — Differential Equations in Engineering</h3><p>Visiting Faculty, Ahmedabad University</p></div></div>
     </div>
   </section>
   <section id="talks" class="tint">
     <div class="wrap">
-      <h2>Talks &amp; conferences</h2>
+      <h2>Talks &amp; poster presentations</h2>
       <div class="entry"><div class="entry-meta">January 2026</div><div><h3>Image of Ideals under Linear K-Derivations and the LNED Conjecture</h3><p>GANIT Symposium on Connections among Algebraic Geometry, Commutative Algebra and Number Theory, IIT Gandhinagar · 17–19 January 2026</p></div></div>
       <div class="entry"><div class="entry-meta">July 2025</div><div><h3>Image of Ideals under Linear K-Derivations and the LNED Conjecture</h3><p>GANIT Symposium on Commutative Algebra and Algebraic Geometry, IIT Gandhinagar · 29–30 July 2025</p></div></div>
       <div class="entry"><div class="entry-meta">May 2023</div><div><h3>Image of linear derivations and Mathieu–Zhao subspaces</h3><p>School and Workshop on Commutative Algebra and Algebraic Geometry in Prime Characteristics, ICTP, Trieste, Italy · 2–12 May 2023</p></div></div>
@@ -173,8 +389,113 @@
       </div></div>
     </div>
   </section>
-  <footer><div class="wrap">© <span id="year">2026</span> Sakshi Gupta</div></footer>
+  <footer><div class="wrap">© <span id="year">2026</span> Dr. Sakshi Gupta · Mathematics</div></footer>
 </main>
 <button id="top-button" type="button" aria-label="Back to top" hidden>↑</button>
+<script>
+(() => {
+  const root = document.documentElement;
+  const theme = document.querySelector('#theme-toggle');
+  let mode = 'light';
+  try { mode = localStorage.getItem('sakshi-theme') === 'dark' ? 'dark' : 'light'; } catch {}
+  function setTheme(value) {
+    root.dataset.theme = value;
+    theme.textContent = value === 'dark' ? 'Light mode' : 'Dark mode';
+    theme.setAttribute('aria-pressed', String(value === 'dark'));
+    try { localStorage.setItem('sakshi-theme', value); } catch {}
+  }
+  setTheme(mode);
+  theme.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+  const sidebar = document.querySelector('#sidebar');
+  const menu = document.querySelector('#menu-button');
+  const backdrop = document.querySelector('#backdrop');
+  function setMenu(open) {
+    sidebar.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menu.textContent = open ? 'Close' : 'Menu';
+  }
+  menu.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+  backdrop.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sidebar.classList.contains('open')) { setMenu(false); menu.focus(); } });
+  const links = [...document.querySelectorAll('.nav-link')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  function activate(id) {
+    links.forEach(link => {
+      const active = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    });
+  }
+  links.forEach(link => link.addEventListener('click', () => {
+    activate(link.hash.slice(1)); setMenu(false);
+  }));
+  const top = document.querySelector('#top-button');
+  let pending = false;
+  function updateScroll() {
+    const threshold = window.innerHeight * .30;
+    let active = sections[0];
+    for (const section of sections) if (section.getBoundingClientRect().top <= threshold) active = section;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) active = sections.at(-1);
+    activate(active.id);
+    top.hidden = window.scrollY < 450;
+    pending = false;
+  }
+  window.addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(updateScroll); } }, { passive: true });
+  window.addEventListener('resize', () => { if (window.innerWidth > 850) setMenu(false); updateScroll(); });
+  top.addEventListener('click', () => window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+  document.querySelector('#year').textContent = new Date().getFullYear();
+  // Optional: place a portrait named profile.jpg in the repository root.
+  const photo = document.querySelector('#profile-photo');
+  photo.addEventListener('load', () => { document.querySelector('#portrait').hidden = false; document.querySelector('#about-grid').classList.add('has-portrait'); });
+  photo.src = 'profile.jpg';
+  updateScroll();
+  // Time-aware multilingual greeting. Reduced-motion users receive a static greeting.
+  const greeting = document.querySelector('#greeting-text');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hour = new Date().getHours();
+  const period = hour < 12 ? 0 : hour < 17 ? 1 : 2;
+  const greetings = [
+    ['Good morning', 'Good afternoon', 'Good evening'][period],
+    'नमस्ते', 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ', 'Bonjour', 'Hola', 'Guten Tag'
+  ];
+  if (reduced) greeting.textContent = greetings[0];
+  else {
+    let index = 0, count = 0, deleting = false;
+    function typeGreeting() {
+      const chars = Array.from(greetings[index]);
+      greeting.textContent = chars.slice(0, count).join('');
+      if (!deleting && count === chars.length) {
+        deleting = true; setTimeout(typeGreeting, 1700); return;
+      }
+      if (deleting && count === 0) {
+        deleting = false; index = (index + 1) % greetings.length;
+        setTimeout(typeGreeting, 220); return;
+      }
+      count += deleting ? -1 : 1;
+      setTimeout(typeGreeting, deleting ? 38 : 80);
+    }
+    typeGreeting();
+  }
+  if (!reduced && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: .08});
+    document.querySelectorAll('main section:not(.hero) h2, .research-grid article, .publications li, .timeline article, .entry').forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) {el.classList.add('reveal-ready'); observer.observe(el);}
+    });
+  }
+})();
+
+</script>
 </body>
 </html>
+
+
+
